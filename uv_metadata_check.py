@@ -5,8 +5,8 @@
 # ///
 
 import openai
-import playwright
+from importlib.metadata import version
 
 print("PEP 723 metadata detected successfully!")
 print("OpenAI:", openai.__version__)
-print("Playwright:", playwright.__version__)
+print("Playwright:", version("playwright"))
