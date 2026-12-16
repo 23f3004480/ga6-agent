@@ -28,3 +28,40 @@ jobs:
 
       - name: Test Chromium launch
         run: uv run --script chromium_check.py
+      
+      - name: Check Git configuration
+        run: |
+          git config user.name "GA6 Diagnostic"
+          git config user.email "diagnostic@example.com"
+          echo "Git version:"
+          git --version
+          echo "Git identity:"
+          git config user.name
+          git config user.email
+
+      - name: Check environment variables
+        env:
+          TEST_ENV: "github-actions-working"
+          TEST_MODE: "diagnostic"
+        run: |
+          test -n "$TEST_ENV"
+          test -n "$TEST_MODE"
+          echo "Environment variables loaded successfully!"
+          echo "Test mode: $TEST_MODE"
+
+      - name: Check workflow reliability
+        run: |
+          echo "Workflow execution started."
+          python --version
+          echo "GitHub Actions runner: $RUNNER_OS"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "All diagnostic checks completed."
+
+      - name: Publish diagnostic summary
+        if: always()
+        run: |
+          echo "## Diagnostic Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Git configuration: checked" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Environment variables: checked" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Workflow execution: checked" >> "$GITHUB_STEP_SUMMARY"
