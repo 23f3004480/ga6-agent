@@ -1,4 +1,3 @@
-
 name: GA6 Chart Scheduler
 
 on:
@@ -8,21 +7,11 @@ jobs:
   watch:
     runs-on: ubuntu-latest
     timeout-minutes: 340
-
     steps:
       - uses: actions/checkout@v4
 
       - name: Install uv
         uses: astral-sh/setup-uv@v5
-
-      - name: Check repository files
-        run: |
-          pwd
-          ls -la
-          test -f chart_watcher.py || {
-            echo "ERROR: chart_watcher.py is missing from repository root"
-            exit 1
-          }
 
       - name: Install Playwright Chromium
         run: uv run --with playwright playwright install --with-deps chromium
@@ -39,8 +28,7 @@ jobs:
           PUBLIC_REPO: ${{ secrets.PUBLIC_REPO }}
         run: |
           set +e
-          uv run --with openai --with playwright
-          python chart_watcher.py
+          uv run chart_watcher.py
           CODE=$?
           echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
           exit $CODE
