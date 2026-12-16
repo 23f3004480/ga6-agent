@@ -1,1 +1,24 @@
 
+name: Python Dependency Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Check Python
+        run: uv python install 3.11
+
+      - name: Test dependencies
+        run: |
+          uv run --with openai --with playwright python -c "import openai; import playwright; print('Both packages installed successfully!')"
+
