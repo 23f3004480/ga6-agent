@@ -39,7 +39,8 @@ jobs:
           PUBLIC_REPO: ${{ secrets.PUBLIC_REPO }}
         run: |
           set +e
-          uv run python chart_watcher.py
+          uv run --with openai --with playwright
+          python chart_watcher.py
           CODE=$?
           echo "exit_code=$CODE" >> "$GITHUB_OUTPUT"
           exit $CODE
