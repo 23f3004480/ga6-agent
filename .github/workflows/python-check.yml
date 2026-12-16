@@ -23,3 +23,8 @@ jobs:
           uv run --with openai --with playwright python -c "import openai; import playwright; print('Both packages installed successfully!')"
       - name: Test inline metadata
         run: uv run --script uv_metadata_check.py
+      - name: Install Chromium
+        run: uv run --with playwright playwright install --with-deps chromium
+
+      - name: Test Chromium launch
+        run: uv run --script chromium_check.py
