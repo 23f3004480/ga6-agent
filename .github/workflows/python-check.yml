@@ -21,4 +21,5 @@ jobs:
       - name: Test dependencies
         run: |
           uv run --with openai --with playwright python -c "import openai; import playwright; print('Both packages installed successfully!')"
-
+      - name: Test inline metadata
+        run: uv run --script uv_metadata_check.py
